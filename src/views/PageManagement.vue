@@ -1,55 +1,111 @@
 <template>
-  <div class="w-full overflow-hidden">
+  <div class="w-full">
+    
     <template v-if="isReady">
-      <section class="mb-16">
+      <!-- Hero Section - NO CONTAINER untuk full width -->
+      <section class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section1}" ref="section1">
         <KeunggulanPage :pageData="PageManagementData" />
       </section>
 
-      <section id="AboutPSG" class="mb-16">
+      <!-- About PSG Section - NO CONTAINER -->
+      <section id="AboutPSG" class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section2}" ref="section2">
         <AboutPSG :pageData="PageManagementData" />
       </section>
-
-       <section id="Struktur Organisasi" class="mb-16">
-        <struktur-organisasi :pageData="PageManagementData" />
+      
+      <!-- Struktur Organisasi Section -->
+      <section id="Struktur Organisasi" class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section3}" ref="section3">
+          <struktur-organisasi :pageData="PageManagementData" />
       </section>
 
-      <section id="OurClients" class="mb-16">
-        <OurClients :pageData="PageManagementData" />
+      <!-- Our Clients Section -->
+      <section id="OurClients" class="mb-16 opacity-0 scale-95 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section4}" ref="section4">
+          <OurClients :pageData="PageManagementData" />
       </section>
 
-      <section id="PilarPSG" class="mb-16">
-        <PilarPSG :pageData="PageManagementData" />
+      <!-- Pilar PSG Section -->
+      <section id="PilarPSG" class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section5}" ref="section5">
+        
+          <PilarPSG :pageData="PageManagementData" />
+        
       </section>
 
-      <section id="AnakPerusahaan" class="mb-16">
-        <AnakPerusahaan :pageData="PageManagementData" />
+      <!-- Anak Perusahaan Section -->
+      <section id="AnakPerusahaan" class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section6}" ref="section6">
+          <AnakPerusahaan :pageData="PageManagementData" />
+
       </section>
 
-      <section id="GalerryPage" class="mb-16">
-        <GalerryPage :pageData="PageManagementData" />
+      <!-- Gallery Section -->
+      <section id="GalerryPage" class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section7}" ref="section7">
+          <GalerryPage :pageData="PageManagementData" />
+
       </section>
 
-      <section id="contactpage" class="mb-16">
-        <contact-page :pageData="PageManagementData" />
+      <!-- Contact Section -->
+      <section id="contactpage" class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section8}" ref="section8">
+        
+          <contact-page :pageData="PageManagementData" />
+     
       </section>
 
-      <!-- <section id="contactpage2" class="mb-16">
-        <contact-page2 :pageData="PageManagementData" />
-      </section> -->
+      <!-- CTA Section -->
+      <section id="CtaPage" class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section9}" ref="section9">
+        
+          <CtaPage :pageData="PageManagementData" />
 
-      <section id="CtaPage" class="mb-16">
-        <CtaPage :pageData="PageManagementData" />
       </section>
+
+      <!-- Scroll to Top Button -->
+      <transition
+        enter-active-class="transition-all duration-300"
+        enter-from-class="opacity-0 scale-0 translate-y-4"
+        enter-to-class="opacity-100 scale-100 translate-y-0"
+        leave-active-class="transition-all duration-300"
+        leave-from-class="opacity-100 scale-100 translate-y-0"
+        leave-to-class="opacity-0 scale-0 translate-y-4"
+      >
+        <button
+          v-show="showScrollTop"
+          @click="scrollToTop"
+          class="fixed bottom-8 right-8 z-50 w-14 h-14 bg-gradient-to-r from-primary-500 to-accent-light text-white rounded-full shadow-2xl hover:shadow-glow-lg transition-all duration-300 transform hover:scale-110 hover:-translate-y-1 flex items-center justify-center group active:scale-95"
+          aria-label="Scroll to top"
+        >
+          <i class="fas fa-arrow-up text-xl transform group-hover:-translate-y-1 transition-transform duration-300"></i>
+          
+          <!-- Animated ring -->
+          <span class="absolute inset-0 rounded-full border-2 border-white/30 animate-ping-slow"></span>
+        </button>
+      </transition>
     </template>
 
+    <!-- Loading State -->
     <template v-else>
-      <div class="py-20 text-center text-gray-500">Loading...</div>
+      <div class="min-h-screen flex items-center justify-center">
+        <div class="text-center">
+          <!-- Spinner -->
+          <div class="relative w-20 h-20 mx-auto mb-6">
+            <div class="absolute inset-0 border-4 border-primary-200 rounded-full"></div>
+            <div class="absolute inset-0 border-4 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
+            <div class="absolute inset-2 border-4 border-accent-light border-t-transparent rounded-full animate-spin [animation-duration:1.5s] [animation-direction:reverse]"></div>
+          </div>
+          
+          <!-- Loading Text -->
+          <p class="text-gray-600 font-medium text-lg animate-pulse">Loading...</p>
+          
+          <!-- Loading Dots -->
+          <div class="flex justify-center gap-2 mt-4">
+            <div class="w-2 h-2 bg-primary-500 rounded-full animate-bounce [animation-delay:0ms]"></div>
+            <div class="w-2 h-2 bg-primary-500 rounded-full animate-bounce [animation-delay:150ms]"></div>
+            <div class="w-2 h-2 bg-primary-500 rounded-full animate-bounce [animation-delay:300ms]"></div>
+          </div>
+        </div>
+      </div>
     </template>
   </div>
 </template>
 
 <script setup>
-import { onMounted, ref, nextTick } from 'vue'
+import { onMounted, ref, nextTick, onBeforeUnmount } from 'vue'
 import axios from 'axios'
 import { API_ENDPOINTS } from '@/config/api'
 
@@ -61,45 +117,119 @@ import OurClients from '@/components/OurClients.vue'
 import PilarPSG from '@/components/PilarPSG.vue'
 import AnakPerusahaan from '@/components/AnakPerusahaan.vue'
 import contactPage from '@/components/ContactInfo.vue'
-// import contactPage2 from '@/components/ContactForm.vue'
 import CtaPage from '@/components/CtaPage.vue'
 import GalerryPage from '@/components/GalerryPage.vue'
 
-// State utama
+// State
 const PageManagementData = ref({})
 const isReady = ref(false)
+const showScrollTop = ref(false)
 
-// Lifecycle: Load data custom page
-// onMounted(async () => {
-//   try {
-//     const localData = localStorage.getItem('customPageData:Home')
-//     if (localData) {
-//       PageManagementData.value = JSON.parse(localData)
-//     }
+// Section refs
+const section1 = ref(null)
+const section2 = ref(null)
+const section3 = ref(null)
+const section4 = ref(null)
+const section5 = ref(null)
+const section6 = ref(null)
+const section7 = ref(null)
+const section8 = ref(null)
+const section9 = ref(null)
 
-//     const res = await axios.get(`${API_ENDPOINTS.customPages}?isFrontend=true&page=Home`)
-//     const dataByTag = res.data?.data || {}
+// Revealed state for each section
+const revealed = ref({
+  section1: false,
+  section2: false,
+  section3: false,
+  section4: false,
+  section5: false,
+  section6: false,
+  section7: false,
+  section8: false,
+  section9: false,
+})
 
-//     PageManagementData.value = dataByTag
-//     localStorage.setItem('customPageData:Home', JSON.stringify(dataByTag))
-//   } catch (err) {
-//     console.error('Gagal load custom page:', err.response?.data || err.message)
-//   } finally {
-//     isReady.value = true
-//   }
-//   console.log(' DATA PageManagementData:', PageManagementData.value)
+// Intersection Observer for scroll animations
+const observeElements = () => {
+  const options = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.1
+  }
 
-// })
+  const callback = (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Find which section this is
+        const sectionKeys = Object.keys(revealed.value)
+        const sectionIndex = sectionKeys.findIndex(key => {
+          const sectionRef = {
+            section1: section1.value,
+            section2: section2.value,
+            section3: section3.value,
+            section4: section4.value,
+            section5: section5.value,
+            section6: section6.value,
+            section7: section7.value,
+            section8: section8.value,
+            section9: section9.value,
+          }[key]
+          return sectionRef === entry.target
+        })
+        
+        if (sectionIndex !== -1) {
+          revealed.value[sectionKeys[sectionIndex]] = true
+        }
+      }
+    })
+  }
+
+  const observer = new IntersectionObserver(callback, options)
+
+  // Observe all sections
+  const sections = [
+    section1.value,
+    section2.value,
+    section3.value,
+    section4.value,
+    section5.value,
+    section6.value,
+    section7.value,
+    section8.value,
+    section9.value,
+  ]
+
+  sections.forEach(section => {
+    if (section) observer.observe(section)
+  })
+
+  return observer
+}
+
+// Scroll handlers
+const handleScroll = () => {
+  showScrollTop.value = window.scrollY > 500
+}
+
+const scrollToTop = () => {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  })
+}
+
+// Lifecycle
+let scrollObserver = null
 
 onMounted(async () => {
-  // Ambil dari localStorage dulu
+  // Load from localStorage first
   const localData = localStorage.getItem('customPageData:Home')
   if (localData) {
     PageManagementData.value = JSON.parse(localData)
   }
 
   try {
-    // Coba fetch terbaru dari API
+    // Fetch latest from API
     const res = await axios.get(`${API_ENDPOINTS.customPages}?isFrontend=true&page=Home`)
     const dataByTag = res.data?.data || {}
     PageManagementData.value = dataByTag
@@ -109,30 +239,47 @@ onMounted(async () => {
   } finally {
     isReady.value = true
 
-    // Scroll ke target jika ada
+    // Setup scroll animations
     nextTick(() => {
+      scrollObserver = observeElements()
+
+      // Handle scroll target
       const target = localStorage.getItem('scrollTarget')
       if (target) {
-        const el = document.getElementById(target)
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' })
-          localStorage.removeItem('scrollTarget')
-        } else {
-          // Retry sekali lagi jika belum muncul
-          setTimeout(() => {
-            const retryEl = document.getElementById(target)
-            if (retryEl) {
-              retryEl.scrollIntoView({ behavior: 'smooth' })
-              localStorage.removeItem('scrollTarget')
-            }
-          }, 300)
-        }
+        setTimeout(() => {
+          const el = document.getElementById(target)
+          if (el) {
+            const offset = 80
+            const elementPosition = el.getBoundingClientRect().top
+            const offsetPosition = elementPosition + window.pageYOffset - offset
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            })
+            localStorage.removeItem('scrollTarget')
+          }
+        }, 300)
       }
     })
   }
 
-  console.log(' DATA PageManagementData:', PageManagementData.value)
+  // Add scroll listener
+  window.addEventListener('scroll', handleScroll)
+
+  console.log('📊 DATA PageManagementData:', PageManagementData.value)
 })
 
-
+onBeforeUnmount(() => {
+  if (scrollObserver) {
+    scrollObserver.disconnect()
+  }
+  window.removeEventListener('scroll', handleScroll)
+})
 </script>
+
+<style scoped>
+.container {
+  max-width: 1400px;
+}
+</style>

@@ -7,6 +7,10 @@
     </div>
 
     <Footer :settings="settings" />
+     <FloatingElements 
+      whatsappNumber="6281234567890" 
+      emailAddress="info@psggroup.id"
+    />
   </div>
 </template>
 

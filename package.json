@@ -12,10 +12,15 @@
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.7.2",
+    "@tsparticles/slim": "^3.9.1",
+    "@tsparticles/vue3": "^3.0.1",
+    "animate.css": "^4.1.1",
     "axios": "^1.10.0",
     "core-js": "^3.8.3",
+    "gsap": "^3.13.0",
     "lucide": "^0.525.0",
     "vue": "^3.2.13",
+    "vue-particles": "^1.0.9",
     "vue-router": "^4.5.1"
   },
   "devDependencies": {
