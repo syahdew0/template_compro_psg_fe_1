@@ -25,24 +25,23 @@
         :class="{'animate-reveal': isVisible}"
       >
         <!-- Badge -->
-        <div class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-500/20 via-cyan-500/20 to-blue-500/20 backdrop-blur-xl border border-blue-400/30 rounded-full text-blue-300 text-sm font-semibold mb-6 animate-badge-slide">
-          <div class="w-2 h-2 bg-blue-400 rounded-full animate-ping"></div>
-          <span>Galeri Kami</span>
-          <div class="w-2 h-2 bg-cyan-400 rounded-full animate-ping" style="animation-delay: 0.5s"></div>
-        </div>
+<div class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-500/20 via-cyan-500/20 to-blue-500/20 backdrop-blur-xl border border-blue-400/30 rounded-full text-blue-300 text-sm font-semibold mb-6 animate-badge-slide">
+  <div class="w-2 h-2 bg-blue-400 rounded-full animate-ping"></div>
+  <span>{{ badgeText }}</span>
+  <div class="w-2 h-2 bg-cyan-400 rounded-full animate-ping" style="animation-delay: 0.5s"></div>
+</div>
 
-        <!-- Title with Gradient -->
-        <h2 class="text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight">
-          <span class="inline-block bg-clip-text text-transparent bg-gradient-to-r from-blue-200 via-cyan-300 to-blue-200 animate-gradient-x">
-            Momen & Pencapaian
-          </span>
-        </h2>
+<!-- Title with Gradient -->
+<h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-tight">
+  <span class="inline-block bg-clip-text text-transparent bg-gradient-to-r from-blue-200 via-cyan-300 to-blue-200 animate-gradient-x">
+    {{ titleText }}
+  </span>
+</h2>
 
-        <!-- Subtitle -->
-        <p class="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-8">
-          Dokumentasi perjalanan dan prestasi kami dalam memberikan 
-          <span class="text-cyan-300 font-semibold">solusi terbaik</span> untuk setiap klien
-        </p>
+<!-- Subtitle -->
+<p class="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-8">
+  {{ subtitleText }}
+</p>
         
         <!-- Decorative Lines -->
         <div class="flex justify-center items-center gap-4">
@@ -57,25 +56,24 @@
         class="opacity-0 scale-95"
         :class="{'animate-gallery-reveal': isVisible}"
       >
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-items-center">
           <div
             v-for="(image, index) in filledGrid"
             :key="index"
-            class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-sm border border-white/10 hover:border-cyan-400/50 transition-all duration-700 cursor-pointer gallery-item"
-            :class="[getGridClass(index), image ? 'hover:scale-[1.02]' : '']"
+             class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-sm border border-white/10 hover:border-cyan-400/50 transition-all duration-700 gallery-item w-full max-w-[420px] sm:max-w-none uniform-mobile"
+            :class="getGridClass(index)"
             :style="{ 
               animationDelay: `${index * 0.08}s`,
               aspectRatio: getAspectRatio(index)
             }"
-            @click="image && openLightbox(index)"
           >
             <!-- Image Container -->
-            <div class="relative w-full h-full overflow-hidden">
+             <div class="relative w-full h-full overflow-hidden">
               <img
                 v-if="image"
                 :src="getImage(image)"
                 alt="Gallery Image"
-                class="object-cover w-full h-full transition-all duration-1000 group-hover:scale-125 group-hover:rotate-3"
+                class="object-cover w-full h-full transition-all duration-700 group-hover:scale-110"
                 loading="lazy"
               />
               
@@ -94,19 +92,7 @@
                 <div class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700">
                   <div class="flex items-end justify-between">
                     <div class="text-white flex-1">
-                      <p class="text-base font-bold mb-1.5 text-cyan-300">Image {{ index + 1 }}</p>
-                      <p class="text-xs text-gray-300 flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                        </svg>
-                        Klik untuk memperbesar
-                      </p>
-                    </div>
-                    <div class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 group-hover:scale-110 group-hover:rotate-90 transition-all duration-700">
-                      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/>
-                      </svg>
+                      <p class="text-base font-bold mb-1.5 text-cyan-300">{{ image.title || '' }}</p>
                     </div>
                   </div>
                 </div>
@@ -129,8 +115,6 @@
           </div>
         </div>
       </div>
-
-
 
       <!-- Load More Button -->
       <div 
@@ -158,75 +142,6 @@
         </button>
       </div>
     </div>
-
-    <!-- Enhanced Lightbox Modal -->
-    <transition
-      enter-active-class="transition-all duration-500"
-      enter-from-class="opacity-0 scale-95"
-      enter-to-class="opacity-100 scale-100"
-      leave-active-class="transition-all duration-300"
-      leave-from-class="opacity-100 scale-100"
-      leave-to-class="opacity-0 scale-95"
-    >
-      <div
-        v-if="lightboxOpen"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-2xl p-4"
-        @click="closeLightbox"
-      >
-        <!-- Close Button -->
-        <button
-          @click="closeLightbox"
-          class="absolute top-6 right-6 w-14 h-14 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-red-500/30 hover:border-red-400/50 transition-all duration-300 hover:scale-110 hover:rotate-90 z-10 group"
-        >
-          <svg class="w-7 h-7 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-
-        <!-- Image Counter -->
-        <div class="absolute top-6 left-6 px-5 py-2.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm font-bold z-10">
-          <span class="text-cyan-400">{{ currentImageIndex + 1 }}</span> 
-          <span class="text-gray-400 mx-1">/</span> 
-          <span class="text-gray-300">{{ filledGrid.filter(img => img).length }}</span>
-        </div>
-
-        <!-- Navigation Buttons -->
-        <button
-          v-if="currentImageIndex > 0"
-          @click.stop="prevImage"
-          class="absolute left-6 w-14 h-14 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-blue-500/30 hover:border-blue-400/50 transition-all duration-300 hover:scale-110 hover:-translate-x-2 z-10"
-        >
-          <svg class="w-7 h-7 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-          </svg>
-        </button>
-
-        <button
-          v-if="currentImageIndex < filledGrid.filter(img => img).length - 1"
-          @click.stop="nextImage"
-          class="absolute right-6 w-14 h-14 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-blue-500/30 hover:border-blue-400/50 transition-all duration-300 hover:scale-110 hover:translate-x-2 z-10"
-        >
-          <svg class="w-7 h-7 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-          </svg>
-        </button>
-
-        <!-- Main Image with Enhanced Animation -->
-        <div 
-          class="relative flex items-center justify-center animate-lightbox-zoom"
-          @click.stop
-        >
-          <img
-            :src="getImage(filledGrid[currentImageIndex])"
-            alt="Lightbox Image"
-            class="max-w-[90vw] max-h-[85vh] w-auto h-auto object-contain rounded-2xl shadow-2xl shadow-cyan-500/30"
-          />
-          
-          <!-- Image glow -->
-          <div class="absolute -inset-8 rounded-3xl bg-gradient-to-r from-blue-500/30 via-cyan-500/30 to-blue-500/30 blur-3xl -z-10"></div>
-        </div>
-      </div>
-    </transition>
   </section>
 </template>
 
@@ -237,8 +152,10 @@ import { API_ENDPOINTS } from '@/config/api'
 const filledGrid = ref([])
 const isVisible = ref(false)
 const hasMoreImages = ref(false)
-const lightboxOpen = ref(false)
-const currentImageIndex = ref(0)
+
+const badgeText = ref('Galeri Kami1')
+const titleText = ref('Momen & Pencapaian1')
+const subtitleText = ref('Dokumentasi perjalanan dan prestasi kami dalam memberikan solusi terbaik untuk setiap klien')
 
 // Enhanced Particles Configuration
 const particlesConfig = {
@@ -321,7 +238,9 @@ const particlesConfig = {
 
 function getImage(image) {
   if (!image) return '/no-image.jpg'
-  return image.startsWith('http') ? image : `${API_ENDPOINTS.baseURL}${image}`
+  // Sekarang image adalah object dengan property image dan title
+  const imgUrl = typeof image === 'object' ? image.image : image
+  return imgUrl.startsWith('http') ? imgUrl : `${API_ENDPOINTS.baseURL}${imgUrl}`
 }
 
 function getGridClass(index) {
@@ -343,33 +262,6 @@ function getAspectRatio(index) {
   return ratios[index % ratios.length]
 }
 
-function openLightbox(index) {
-  const validImages = filledGrid.value.filter(img => img)
-  if (validImages[index]) {
-    currentImageIndex.value = index
-    lightboxOpen.value = true
-    document.body.style.overflow = 'hidden'
-  }
-}
-
-function closeLightbox() {
-  lightboxOpen.value = false
-  document.body.style.overflow = ''
-}
-
-function nextImage() {
-  const validImages = filledGrid.value.filter(img => img)
-  if (currentImageIndex.value < validImages.length - 1) {
-    currentImageIndex.value++
-  }
-}
-
-function prevImage() {
-  if (currentImageIndex.value > 0) {
-    currentImageIndex.value--
-  }
-}
-
 function loadMore() {
   console.log('Load more images')
 }
@@ -380,6 +272,34 @@ onMounted(() => {
 
   try {
     const data = JSON.parse(rawStorage)
+    
+    // Ambil badge text dari galeri_tittle
+    if (data.galeri_tittle) {
+      const tittleData = typeof data.galeri_tittle === 'string' 
+        ? JSON.parse(data.galeri_tittle) 
+        : data.galeri_tittle
+      
+      // Ambil property 'title' dari object
+      if (tittleData.title) {
+        badgeText.value = tittleData.title
+      }
+    }
+    
+    // Ambil title dan subtitle dari galeri_info
+    if (data.galeri_info) {
+      const infoData = typeof data.galeri_info === 'string' 
+        ? JSON.parse(data.galeri_info) 
+        : data.galeri_info
+      
+      if (infoData.title) {
+        titleText.value = infoData.title
+      }
+      if (infoData.content) {
+        subtitleText.value = infoData.content
+      }
+    }
+    
+    // Kode gallery_grid yang sudah ada tetap sama
     const raw = data.gallery_grid
     const parsedList = []
 
@@ -387,7 +307,12 @@ onMounted(() => {
       for (const item of raw) {
         try {
           const parsed = typeof item === 'string' ? JSON.parse(item) : item
-          if (parsed?.image) parsedList.push(parsed.image)
+          if (parsed?.image) {
+            parsedList.push({
+              image: parsed.image,
+              title: parsed.title || ''
+            })
+          }
         } catch (e) {
           console.warn('Gagal parse item gallery_grid (array):', e.message)
         }
@@ -400,22 +325,38 @@ onMounted(() => {
             if (typeof item === 'string') {
               try {
                 const sub = JSON.parse(item)
-                if (sub?.image) parsedList.push(sub.image)
+                if (sub?.image) {
+                  parsedList.push({
+                    image: sub.image,
+                    title: sub.title || `Image ${parsedList.length + 1}`
+                  })
+                }
               } catch {
-                parsedList.push(item)
+                parsedList.push({ image: item, title: `Image ${parsedList.length + 1}` })
               }
             } else if (item?.image) {
-              parsedList.push(item.image)
+              parsedList.push({
+                image: item.image,
+                title: item.title || `Image ${parsedList.length + 1}`
+              })
             }
           }
         } else if (parsed?.image) {
-          parsedList.push(parsed.image)
+          parsedList.push({
+            image: parsed.image,
+            title: parsed.title || 'Image 1'
+          })
         }
       } catch (e) {
         console.warn('Gagal parse string gallery_grid:', e.message)
       }
     } else if (typeof raw === 'object' && raw !== null) {
-      if (raw?.image) parsedList.push(raw.image)
+      if (raw?.image) {
+        parsedList.push({
+          image: raw.image,
+          title: raw.title || 'Image 1'
+        })
+      }
     }
 
     const totalSlots = 12
@@ -428,31 +369,51 @@ onMounted(() => {
     hasMoreImages.value = parsedList.length > 12
 
     console.log('filledGrid:', filledGrid.value)
+    console.log('Badge:', badgeText.value)
+    console.log('Title:', titleText.value)
+    console.log('Subtitle:', subtitleText.value)
   } catch (err) {
-    console.error('Error parsing gallery_grid from localStorage:', err)
+    console.error('Error parsing data from localStorage:', err)
   }
 
   setTimeout(() => {
     isVisible.value = true
   }, 100)
-
-  const handleKeydown = (e) => {
-    if (!lightboxOpen.value) return
-    
-    if (e.key === 'Escape') closeLightbox()
-    if (e.key === 'ArrowRight') nextImage()
-    if (e.key === 'ArrowLeft') prevImage()
-  }
-
-  window.addEventListener('keydown', handleKeydown)
-
-  return () => {
-    window.removeEventListener('keydown', handleKeydown)
-  }
 })
 </script>
 
 <style scoped>
+/* === Uniform Card di Mobile (≤640px) === */
+@media (max-width: 640px) {
+
+  /* Batasi lebar dan PAKSA aspect-ratio sama untuk semua card */
+  .uniform-mobile {
+    width: min(92vw, 420px);
+    aspect-ratio: 16 / 9 !important; /* pilih 16/9; ganti ke 4/3 jika mau lebih tinggi */
+    grid-column: auto !important;     /* netralisir span dari getGridClass */
+    grid-row: auto !important;
+  }
+
+  /* Pastikan kontainer gambar mengikuti rasio di atas */
+  .uniform-mobile > .relative {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Gambar memenuhi frame seragam, cropping rapi */
+  .uniform-mobile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Opsional: agar card center di grid saat lebarnya dibatasi */
+@media (max-width: 640px) {
+  .grid {
+    justify-items: center;
+  }
+}
 /* Mesh Background */
 .mesh-bg {
   background-image: 
@@ -477,6 +438,7 @@ onMounted(() => {
   background-size: 200% auto;
   animation: gradient-x 8s ease infinite;
 }
+
 
 /* Badge Slide */
 @keyframes badge-slide {
@@ -601,22 +563,6 @@ onMounted(() => {
 
 .animate-float-slow {
   animation: float-slow 15s ease-in-out infinite;
-}
-
-/* Lightbox Zoom */
-@keyframes lightbox-zoom {
-  from {
-    opacity: 0;
-    transform: scale(0.85);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.animate-lightbox-zoom {
-  animation: lightbox-zoom 0.4s ease-out;
 }
 
 /* Fade In Up */

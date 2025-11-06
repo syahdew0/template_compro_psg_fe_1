@@ -1,55 +1,54 @@
 <template>
-  <div class="w-full">
+  <div class="w-full min-h-screen">
     
     <template v-if="isReady">
       <!-- Hero Section - NO CONTAINER untuk full width -->
-      <section class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section1}" ref="section1">
+      <section class="opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section1}" ref="section1">
         <KeunggulanPage :pageData="PageManagementData" />
       </section>
 
       <!-- About PSG Section - NO CONTAINER -->
-      <section id="AboutPSG" class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section2}" ref="section2">
+      <section id="AboutPSG" class="opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section2}" ref="section2">
         <AboutPSG :pageData="PageManagementData" />
       </section>
       
       <!-- Struktur Organisasi Section -->
-      <section id="Struktur Organisasi" class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section3}" ref="section3">
+      <section v-if="false" id="Struktur Organisasi" class="opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section3}" ref="section3">
           <struktur-organisasi :pageData="PageManagementData" />
       </section>
 
       <!-- Our Clients Section -->
-      <section id="OurClients" class="mb-16 opacity-0 scale-95 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section4}" ref="section4">
+      <section v-if="false" id="OurClients" class="opacity-0 scale-95 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section4}" ref="section4">
           <OurClients :pageData="PageManagementData" />
       </section>
 
       <!-- Pilar PSG Section -->
-      <section id="PilarPSG" class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section5}" ref="section5">
+      <section id="PilarPSG" class="opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section5}" ref="section5">
         
           <PilarPSG :pageData="PageManagementData" />
         
       </section>
 
       <!-- Anak Perusahaan Section -->
-      <section id="AnakPerusahaan" class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section6}" ref="section6">
+      <section id="AnakPerusahaan" class="opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section6}" ref="section6">
           <AnakPerusahaan :pageData="PageManagementData" />
-
       </section>
 
       <!-- Gallery Section -->
-      <section id="GalerryPage" class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section7}" ref="section7">
+      <section id="GalerryPage" class="opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section7}" ref="section7">
           <GalerryPage :pageData="PageManagementData" />
 
       </section>
 
       <!-- Contact Section -->
-      <section id="contactpage" class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section8}" ref="section8">
+      <section v-if="false" id="contactpage" class="opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section8}" ref="section8">
         
           <contact-page :pageData="PageManagementData" />
      
       </section>
 
       <!-- CTA Section -->
-      <section id="CtaPage" class="mb-16 opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section9}" ref="section9">
+      <section id="CtaPage" class="opacity-0 translate-y-12 transition-all duration-1000 ease-smooth" :class="{'opacity-100 translate-y-0': revealed.section9}" ref="section9">
         
           <CtaPage :pageData="PageManagementData" />
 
@@ -279,7 +278,5 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.container {
-  max-width: 1400px;
-}
+/* Pastikan tidak ada height constraint di sini */
 </style>

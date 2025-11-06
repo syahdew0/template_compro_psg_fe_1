@@ -1,5 +1,5 @@
 <template>
-  <section class="relative bg-gradient-to-br from-slate-50 via-white to-blue-50 overflow-hidden">
+  <section class="relative min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50 overflow-hidden -mt-16 md:-mt-20">
     <!-- Enhanced Particles Background -->
     <vue-particles
       id="tsparticles"
@@ -23,7 +23,7 @@
     <!-- Grid Pattern Overlay -->
     <div class="absolute inset-0 opacity-[0.02] z-0" style="background-image: linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px); background-size: 50px 50px;"></div>
 
-    <div class="relative text-center pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10">
+     <div class="relative text-center pt-40 md:pt-48 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10">
       <!-- Pre-heading Badge -->
       <div 
         class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-50 to-cyan-50 border border-blue-200/50 rounded-full mb-8 opacity-0 -translate-y-4"
@@ -31,13 +31,13 @@
       >
         <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
         <span class="text-sm font-medium bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
-          Trusted by 1000+ Companies
+          {{ hero.badge_text }}
         </span>
       </div>
 
       <!-- Main Heading with Gradient -->
       <h1 
-        class="text-5xl md:text-6xl lg:text-7xl xl:text-8xl max-w-5xl mx-auto font-black leading-[1.1] opacity-0 translate-y-8"
+        class="text-3xl md:text-4xl lg:text-5xl xl:text-6xl max-w-5xl mx-auto font-black leading-[1.1] opacity-0 translate-y-8"
         v-animate:200="'fadeInUp'"
       >
         <span class="block text-gray-900">{{ getMainTitle() }}</span>
@@ -58,12 +58,12 @@
         <a
           v-if="hero.slider_primary_button?.link"
           :href="hero.slider_primary_button.link"
-          class="relative group px-8 py-5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-bold text-lg rounded-2xl overflow-visible transition-all duration-500 hover:scale-105 hover:shadow-[0_20px_60px_-15px_rgba(59,130,246,0.5)] transform cursor-pointer"
+          class="relative group px-6 sm:px-8 py-4 sm:py-5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-bold text-base sm:text-lg rounded-2xl overflow-visible transition-all duration-500 hover:scale-105 hover:shadow-[0_20px_60px_-15px_rgba(59,130,246,0.5)] transform cursor-pointer w-auto"
           style="z-index: 9999;"
         >
-          <span class="relative z-10 flex items-center gap-3 pointer-events-none">
+          <span class="relative z-10 flex items-center gap-2 sm:gap-3 pointer-events-none whitespace-nowrap">
             {{ hero.slider_primary_button.text || 'Get Started' }}
-            <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
             </svg>
           </span>
@@ -74,11 +74,11 @@
         <a
           v-if="hero.slider_secondary_button?.link"
           :href="hero.slider_secondary_button.link"
-          class="relative group px-8 py-5 bg-white backdrop-blur-sm text-gray-900 font-bold text-lg rounded-2xl border-2 border-gray-300 overflow-visible transition-all duration-300 hover:scale-105 hover:border-blue-600 hover:shadow-xl transform cursor-pointer"
+          class="relative group px-6 sm:px-8 py-4 sm:py-5 bg-white backdrop-blur-sm text-gray-900 font-bold text-base sm:text-lg rounded-2xl border-2 border-gray-300 overflow-visible transition-all duration-300 hover:scale-105 hover:border-blue-600 hover:shadow-xl transform cursor-pointer w-auto"
           style="z-index: 9999;"
         >
-          <span class="relative z-10 flex items-center gap-3 pointer-events-none">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+          <span class="relative z-10 flex items-center gap-2 sm:gap-3 pointer-events-none whitespace-nowrap">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 20 20">
               <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"></path>
             </svg>
             {{ hero.slider_secondary_button.text || 'Watch Demo' }}
@@ -86,9 +86,9 @@
         </a>
       </div>
 
-      <!-- Trust Badges -->
+      <!-- Trust Badges - DYNAMIC -->
       <div class="mt-12 opacity-0 translate-y-4" v-animate:700="'fadeInUp'">
-        <p class="text-sm text-gray-500 mb-4">TRUSTED BY INDUSTRY LEADERS</p>
+        <p class="text-sm text-gray-500 mb-4">{{ hero.trust_badge_text }}</p>
         <div class="flex flex-wrap justify-center items-center gap-8 opacity-60">
           <!-- Add your client logos here -->
         </div>
@@ -108,45 +108,65 @@
             v-for="(img, index) in hero.images"
             :key="index"
             :src="getImage(img)"
-            class="w-full h-auto object-cover rounded-t-3xl shadow-[0_-10px_80px_-20px_rgba(59,130,246,0.4)] transition-all duration-700"
+            loading="lazy"
+              class="w-full h-auto object-cover rounded-t-3xl shadow-[0_-10px_80px_-20px_rgba(59,130,246,0.4)] transition-all duration-700"
             :alt="'Company preview ' + (index + 1)"
           />
           
           <!-- Glass morphism overlay -->
-          <div class="absolute inset-0 bg-gradient-to-t from-white/10 to-transparent rounded-t-3xl backdrop-blur-[1px]"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-white/10 to-transparent rounded-t-3xl"></div>
           
           <!-- Corner accents -->
           <div class="absolute top-4 right-4 w-24 h-24 border-t-4 border-r-4 border-blue-500/50 rounded-tr-3xl"></div>
           <div class="absolute top-4 left-4 w-24 h-24 border-t-4 border-l-4 border-cyan-500/50 rounded-tl-3xl"></div>
           
-          <!-- Floating badges/features -->
-          <div class="absolute -right-4 top-1/4 bg-white rounded-2xl shadow-2xl p-4 transform translate-x-0 group-hover:translate-x-2 transition-transform duration-500 hidden lg:block">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center">
-                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-              </div>
-              <div class="text-left">
-                <div class="text-2xl font-bold text-gray-900">99.9%</div>
-                <div class="text-sm text-gray-600">Uptime</div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="absolute -left-4 top-1/2 bg-white rounded-2xl shadow-2xl p-4 transform -translate-x-0 group-hover:-translate-x-2 transition-transform duration-500 hidden lg:block">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-xl flex items-center justify-center">
-                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                </svg>
-              </div>
-              <div class="text-left">
-                <div class="text-2xl font-bold text-gray-900">2x</div>
-                <div class="text-sm text-gray-600">Faster</div>
-              </div>
-            </div>
-          </div>
+          <!-- Floating badge - Uptime (RIGHT) - DYNAMIC - RESPONSIVE -->
+<div 
+  v-if="hero.atribut_uptime"
+  class="absolute -right-4 sm:-right-8 md:-right-16 lg:-right-24 xl:-right-32 top-1/4 bg-white rounded-xl lg:rounded-2xl shadow-xl lg:shadow-2xl p-2 sm:p-3 lg:p-4 transform translate-x-0 group-hover:translate-x-2 lg:group-hover:translate-x-4 transition-transform duration-500 hidden md:block"
+>
+  <div class="flex items-center gap-2 lg:gap-3">
+    <div class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-lg lg:rounded-xl flex items-center justify-center flex-shrink-0">
+      <img 
+        v-if="hero.atribut_uptime.icon" 
+        :src="getImage(hero.atribut_uptime.icon)" 
+        :alt="hero.atribut_uptime.content"
+        class="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 object-contain"
+      />
+      <svg v-else class="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+      </svg>
+    </div>
+    <div class="text-left">
+      <div class="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900">{{ hero.atribut_uptime.title }}</div>
+      <div class="text-xs sm:text-sm text-gray-600">{{ hero.atribut_uptime.content }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating badge - Faster (LEFT) - DYNAMIC - RESPONSIVE -->
+<div 
+  v-if="hero.atribut_faster"
+  class="absolute -left-4 sm:-left-8 md:-left-16 lg:-left-24 xl:-left-32 top-1/2 bg-white rounded-xl lg:rounded-2xl shadow-xl lg:shadow-2xl p-2 sm:p-3 lg:p-4 transform -translate-x-0 group-hover:-translate-x-2 lg:group-hover:-translate-x-4 transition-transform duration-500 hidden md:block"
+>
+  <div class="flex items-center gap-2 lg:gap-3">
+    <div class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-lg lg:rounded-xl flex items-center justify-center flex-shrink-0">
+      <img 
+        v-if="hero.atribut_faster.icon" 
+        :src="getImage(hero.atribut_faster.icon)" 
+        :alt="hero.atribut_faster.content"
+        class="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 object-contain"
+      />
+      <svg v-else class="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+      </svg>
+    </div>
+    <div class="text-left">
+      <div class="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900">{{ hero.atribut_faster.title }}</div>
+      <div class="text-xs sm:text-sm text-gray-600">{{ hero.atribut_faster.content }}</div>
+    </div>
+  </div>
+</div>
         </div>
         
         <!-- Enhanced multi-layer glow -->
@@ -155,49 +175,6 @@
       </div>
     </div>
 
-    <!-- Modern Stats Section -->
-    <div v-if="hero.stats?.length" class="relative z-10 mt-0">
-      <!-- Background with modern overlay -->
-      <div class="absolute inset-0 bg-cover bg-center bg-fixed" :style="{ backgroundImage: `url(${getImage(hero.stats_bg)})` }">
-        <div class="absolute inset-0 bg-gradient-to-br from-gray-900/95 via-blue-900/95 to-gray-900/95"></div>
-        <!-- Dot pattern overlay -->
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle, white 1px, transparent 1px); background-size: 30px 30px;"></div>
-      </div>
-
-      <!-- Stats Grid with Modern Cards -->
-      <div class="relative py-20 z-10">
-        <div class="max-w-7xl mx-auto px-4">
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div 
-              v-for="(stat, index) in hero.stats" 
-              :key="index" 
-              class="group relative bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 hover:border-white/30 hover:bg-white/10 transition-all duration-500 cursor-default transform hover:-translate-y-2"
-              :class="`opacity-0 translate-y-8`"
-              v-animate:[index*150]="'fadeInUp'"
-            >
-              <!-- Icon/Decoration -->
-              <div class="absolute -top-4 -right-4 w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl opacity-10 group-hover:opacity-20 transition-opacity transform rotate-12 group-hover:rotate-45 duration-500"></div>
-              
-              <!-- Stat Content -->
-              <div class="relative">
-                <div class="text-sm md:text-base font-medium text-blue-300 mb-3 uppercase tracking-wider">
-                  {{ stat.title || '-' }}
-                </div>
-                <div class="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-2 group-hover:scale-110 transition-transform duration-300">
-                  {{ stat.content || '-' }}
-                </div>
-                
-                <!-- Animated underline -->
-                <div class="h-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full w-0 group-hover:w-full transition-all duration-500"></div>
-              </div>
-              
-              <!-- Hover glow effect -->
-              <div class="absolute inset-0 bg-gradient-to-br from-blue-500/0 to-cyan-500/0 group-hover:from-blue-500/10 group-hover:to-cyan-500/10 rounded-2xl transition-all duration-500"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
   </section>
 </template>
 
@@ -221,7 +198,11 @@ const hero = ref({
   stats_bg: '',
   stats: [],
   slider_primary_button: { text: '', link: '' },
-  slider_secondary_button: { text: '', link: '' }
+  slider_secondary_button: { text: '', link: '' },
+  badge_text: '',
+  trust_badge_text: '',
+  atribut_faster: null,
+  atribut_uptime: null
 })
 
 // Enhanced Particles Configuration
@@ -351,35 +332,62 @@ function getHighlightTitle() {
   return words.slice(-2).join(' ')
 }
 
+// Load data
 watchEffect(() => {
   const allData = props.pageData || {}
-  const sliderSection = parse(allData.slider_home)
+  
+  // Ambil slider_home, jika array ambil yang pertama [0]
+  let sliderData = allData.slider_home
+  if (Array.isArray(sliderData)) {
+    sliderData = sliderData[0]
+  }
+  const sliderSection = parse(sliderData)
+  
   const statsItems = getItemByTag('stats', allData) || []
   const statsBgItem = getItemByTag('stats_bg', allData)?.[0] || {}
   const primaryButtonItem = getItemByTag('slider_primary_button', allData)?.[0] || {}
   const secondaryButtonItem = getItemByTag('slider_secondary_button', allData)?.[0] || {}
+  const badgeItem = getItemByTag('slider_home_atribut', allData)?.[0] || {}
+  
+  // NEW: Get trust badge and attributes
+  const trustBadgeItem = getItemByTag('trust_badge_home', allData)?.[0] || {}
+  const atributFasterItem = getItemByTag('atribut_faster', allData)?.[0] || {}
+  const atributUptimeItem = getItemByTag('atribut_uptime', allData)?.[0] || {}
 
   hero.value = {
-    title: sliderSection.title || '',
-    content: sliderSection.content || '',
+    title: sliderSection.title || 'Welcome to Our Company',
+    subtitle: sliderSection.subtitle || 'Building the Future',
+    badge: sliderSection.badge || 'We Grow with Passion',
+    content: sliderSection.content || 'Transform your business with our innovative solutions and expert team.',
     icon: sliderSection.icon || '',
     link: sliderSection.link || '',
     images: sliderSection.images || (sliderSection.image ? [sliderSection.image] : []),
     stats_bg: statsBgItem.image || '',
-
     stats: statsItems.map(item => ({
       title: item.title || '',
       content: item.content || ''
     })),
-
     slider_primary_button: {
-      text: primaryButtonItem.title || '',
-      link: primaryButtonItem.link || ''
+      text: primaryButtonItem.title || 'Get Started',
+      link: primaryButtonItem.link || '#'
     },
     slider_secondary_button: {
-      text: secondaryButtonItem.title || '',
-      link: secondaryButtonItem.link || ''
-    }
+      text: secondaryButtonItem.title || 'Learn More',
+      link: secondaryButtonItem.link || '#'
+    },
+    badge_text: badgeItem.title || 'Trusted by 1000+ Companies',
+    // NEW: Dynamic content
+    trust_badge_text: trustBadgeItem.title || 'TRUSTED BY INDUSTRY LEADERS',
+    atribut_faster: atributFasterItem.title ? {
+      title: atributFasterItem.title,
+      content: atributFasterItem.content,
+      icon: atributFasterItem.icon
+    } : null,
+    atribut_uptime: atributUptimeItem.title ? {
+      title: atributUptimeItem.title,
+      content: atributUptimeItem.content,
+      icon: atributUptimeItem.icon
+    } : null
   }
 })
 </script>

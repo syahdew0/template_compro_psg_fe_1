@@ -89,7 +89,7 @@
             </div>
 
             <!-- Icon Circle -->
-            <div class="mb-6 relative">
+            <div class="mb-6 relative inline-block">
               <div class="w-16 h-16 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl flex items-center justify-center backdrop-blur-sm border border-blue-400/30 group-hover:scale-110 transition-transform duration-500">
                 <!-- Icon based on index -->
                 <svg 
@@ -121,7 +121,7 @@
                 </svg>
               </div>
               <!-- Pulse Ring -->
-              <div class="absolute inset-0 rounded-2xl border-2 border-blue-400/30 animate-ping-slow"></div>
+              <div class="absolute top-0 left-0 w-16 h-16 rounded-2xl border-2 border-blue-400/30 animate-ping-slow"></div>
             </div>
 
             <!-- Title -->

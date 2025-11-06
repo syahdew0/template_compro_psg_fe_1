@@ -74,30 +74,36 @@
               <div class="absolute bottom-4 right-4 w-16 h-16 border-b-4 border-r-4 border-white/60 rounded-br-2xl"></div>
             </div>
 
-            <!-- Floating Stats Card - DIPERBAIKI -->
-            <div 
-              class="absolute -bottom-8 -right-8 bg-white rounded-2xl shadow-2xl p-6 border border-gray-100 transition-all duration-700 delay-300"
-              :class="isVisible.stats ? 'opacity-100 scale-100' : 'opacity-0 scale-90'"
-            >
-              <div class="flex items-center gap-4">
-                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-3xl font-bold text-gray-900">{{ aboutData.years || '18+' }}</div>
-                  <div class="text-sm text-gray-600 whitespace-nowrap">Years Experience</div>
-                </div>
-              </div>
-            </div>
-
+            <!-- Floating Stats Card - RESPONSIVE & POSITIONED -->
+<div 
+  class="absolute -bottom-4 -right-2 md:-bottom-8 md:-right-8 bg-white rounded-xl md:rounded-2xl shadow-2xl p-3 md:p-6 border border-gray-100 transition-all duration-700 delay-300"
+  :class="isVisible.stats ? 'opacity-100 scale-100' : 'opacity-0 scale-90'"
+>
+  <div class="flex items-center gap-2 md:gap-4">
+    <div class="w-10 h-10 md:w-16 md:h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg md:rounded-xl flex items-center justify-center flex-shrink-0">
+      <img 
+        v-if="aboutData.experienceIcon" 
+        :src="getImage(aboutData.experienceIcon)" 
+        alt="Experience Icon" 
+        class="w-5 h-5 md:w-8 md:h-8 object-contain"
+      />
+      <svg v-else class="w-5 h-5 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+    </div>
+    <div>
+      <div class="text-xl md:text-3xl font-bold text-gray-900">{{ aboutData.experienceValue || '18+' }}</div>
+      <div class="text-xs md:text-sm text-gray-600 whitespace-nowrap">{{ aboutData.experienceLabel || 'Years Experience' }}</div>
+    </div>
+  </div>
+</div>
             <!-- Floating Badge -->
             <div 
+              v-if="aboutData.badgeTitle"
               class="absolute -top-6 -left-6 bg-gradient-to-br from-purple-500 to-pink-500 text-white px-6 py-3 rounded-2xl shadow-xl transform -rotate-3 transition-all duration-700 delay-150"
               :class="isVisible.badge ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-5'"
             >
-              <div class="text-sm font-semibold">Trusted Partner</div>
+              <div class="text-sm font-semibold">{{ aboutData.badgeTitle }}</div>
             </div>
 
             <!-- Animated rings -->
@@ -262,6 +268,10 @@ const aboutData = ref({
   visionTitle: '',
   visionContent: '',
   years: '18',
+  badgeTitle: '',
+  experienceValue: '',
+  experienceLabel: '',
+  experienceIcon: '',
   features: [],
   stats: [],
   primaryButton: null,
@@ -370,10 +380,14 @@ watchEffect(() => {
   const badgeRaw = allData.badge_about
   const aboutRaw = allData.About_PSG
   const visiRaw = allData.about_visi
+  const badgeImageRaw = allData.about_badge_image
+  const imageAtributRaw = allData.about_image_atribut
   
   const badgeItems = parse(badgeRaw)
   const aboutItems = parse(aboutRaw)
   const visiItems = parse(visiRaw)
+  const badgeImageItems = parse(badgeImageRaw)
+  const imageAtributItems = parse(imageAtributRaw)
   
   const features = getItemByTag('about_features', allData) || []
   const stats = getItemByTag('about_stats', allData) || []
@@ -386,6 +400,10 @@ watchEffect(() => {
     visionTitle: visiItems?.title || 'Visi Kami',
     visionContent: visiItems?.content || '',
     years: aboutItems?.years || '18',
+    badgeTitle: badgeImageItems?.title || 'Trusted Partner2',
+    experienceValue: imageAtributItems?.title || '18',
+    experienceLabel: imageAtributItems?.content || 'Years Experience',
+    experienceIcon: imageAtributItems?.icon || '',
     features: features.map(f => ({
       title: f.title || '',
       description: f.content || ''

@@ -35,9 +35,9 @@
 
       <!-- Main Content Grid -->
       <div class="flex flex-col lg:flex-row gap-8 items-start">
-        <!-- Company List - Left Side -->
+        <!-- Desktop View: Company List - Left Side -->
         <div 
-          class="w-full lg:w-1/2 space-y-4 opacity-0 -translate-x-8"
+          class="hidden lg:block w-full lg:w-1/2 space-y-4 opacity-0 -translate-x-8"
           :class="{'animate-slide-in-left': isVisible}"
           style="animation-delay: 0.2s"
         >
@@ -108,9 +108,167 @@
           </div>
         </div>
 
-        <!-- Product Display - Right Side -->
+        <!-- Mobile View: Accordion -->
         <div 
-          class="w-full lg:w-1/2 lg:sticky lg:top-24 opacity-0 translate-x-8"
+          class="block lg:hidden w-full space-y-4 opacity-0"
+          :class="{'animate-fade-in-up': isVisible}"
+          style="animation-delay: 0.2s"
+        >
+          <div
+            v-for="(perusahaan, index) in perusahaanList"
+            :key="index"
+            :class="[
+              'group relative rounded-2xl transition-all duration-500',
+              'backdrop-blur-md border overflow-hidden',
+              selectedIndex === index 
+                ? 'bg-gradient-to-r from-blue-500/20 to-cyan-500/20 border-blue-500/50 shadow-2xl shadow-blue-500/20' 
+                : 'bg-white/80 border-gray-200 shadow-md'
+            ]"
+            :style="{ animationDelay: `${index * 0.1}s` }"
+          >
+            <!-- Accordion Header -->
+            <div 
+              @click="toggleAccordion(index)"
+              class="relative p-5 flex items-center gap-4 cursor-pointer"
+            >
+              <!-- Glow Effect on Selection -->
+              <div 
+                v-if="selectedIndex === index"
+                class="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 blur-xl animate-pulse"
+              ></div>
+
+              <!-- Company Logo -->
+              <div class="relative z-10">
+                <div 
+                  class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 p-3 backdrop-blur-sm border border-white/10 transition-all duration-300"
+                  :class="{'animate-bounce-subtle': selectedIndex === index}"
+                >
+                  <img 
+                    :src="getImage(perusahaan.image)" 
+                    class="w-full h-full object-contain filter brightness-110"
+                    :alt="perusahaan.title"
+                  />
+                </div>
+              </div>
+
+              <!-- Text Content -->
+              <div class="flex-1 relative z-10">
+                <h3 class="font-bold text-gray-900 text-base mb-1">
+                  {{ perusahaan.title }}
+                </h3>
+                <p class="text-gray-600 text-sm line-clamp-2">
+                  {{ perusahaan.content }}
+                </p>
+              </div>
+
+              <!-- Chevron Icon -->
+              <div 
+                class="relative z-10 text-gray-400 transition-all duration-300"
+                :class="{
+                  'rotate-180 text-blue-600': selectedIndex === index,
+                  'rotate-0': selectedIndex !== index
+                }"
+              >
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Accordion Content (Products) -->
+            <transition
+              name="accordion"
+              @enter="onEnter"
+              @after-enter="onAfterEnter"
+              @leave="onLeave"
+            >
+              <div 
+                v-if="selectedIndex === index"
+                class="accordion-content"
+              >
+                <div class="px-5 pb-5 space-y-3">
+                  <!-- Products Header -->
+                  <div class="flex items-center gap-2 mb-3 pt-3 border-t border-gray-200">
+                    <div class="w-1 h-6 bg-gradient-to-b from-blue-500 to-cyan-500 rounded-full"></div>
+                    <p class="text-sm font-semibold text-gray-700">
+                      Produk {{ perusahaan.title }}
+                    </p>
+                  </div>
+
+                  <!-- Products List -->
+                  <transition-group 
+                    name="product-list-mobile"
+                    tag="div" 
+                    class="space-y-3"
+                  >
+                    <div
+                      v-for="(produk, pIndex) in getCurrentProducts(index)"
+                      :key="`mobile-${index}-${pIndex}`"
+                      class="group relative p-3 rounded-xl bg-white/70 backdrop-blur-sm border border-gray-200 hover:bg-white hover:border-blue-400 transition-all duration-300"
+                      :style="{ animationDelay: `${pIndex * 0.05}s` }"
+                    >
+                      <div class="flex items-center gap-3">
+                        <!-- Product Icon -->
+                        <div class="relative w-12 h-12 rounded-lg bg-gradient-to-br from-blue-500/20 to-cyan-500/20 p-2 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
+                          <img 
+                            :src="getImage(produk.image)" 
+                            class="w-full h-full object-contain"
+                            :alt="produk.title"
+                          />
+                        </div>
+
+                        <!-- Product Info -->
+                        <div class="flex-1 min-w-0">
+                          <p class="font-semibold text-gray-900 text-sm truncate">
+                            {{ produk.title }}
+                          </p>
+                        </div>
+
+                        <!-- External Link Button -->
+                        <a
+                          :href="produk.link"
+                          class="flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 border border-blue-200 text-blue-600 hover:bg-blue-500 hover:border-blue-500 hover:text-white transition-all duration-300 flex-shrink-0"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          @click.stop
+                        >
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                          </svg>
+                        </a>
+                      </div>
+
+                      <!-- Hover Glow Line -->
+                      <div class="absolute bottom-0 left-0 h-0.5 w-0 bg-gradient-to-r from-blue-500 to-cyan-500 group-hover:w-full transition-all duration-500"></div>
+                    </div>
+                  </transition-group>
+
+                  <!-- Empty State -->
+                  <div 
+                    v-if="!getCurrentProducts(index).length"
+                    class="text-center py-8"
+                  >
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-100 border border-gray-200 mb-3">
+                      <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                      </svg>
+                    </div>
+                    <p class="text-gray-500 text-sm">Produk akan segera hadir</p>
+                  </div>
+                </div>
+              </div>
+            </transition>
+
+            <!-- Hover Gradient Border -->
+            <div class="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+              <div class="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500/0 via-blue-500/20 to-blue-500/0 animate-shimmer"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop View: Product Display - Right Side -->
+        <div 
+          class="hidden lg:block w-full lg:w-1/2 lg:sticky lg:top-24 opacity-0 translate-x-8"
           :class="{'animate-slide-in-right': isVisible}"
           style="animation-delay: 0.4s"
         >
@@ -213,6 +371,7 @@ const produkList = ref([])
 const selectedIndex = ref(0)
 const hoveredIndex = ref(null)
 const isVisible = ref(false)
+const productsCache = ref({})
 
 // Particles Configuration
 const particlesConfig = {
@@ -283,6 +442,41 @@ function selectCompany(index) {
   selectedIndex.value = index
 }
 
+function toggleAccordion(index) {
+  if (selectedIndex.value === index) {
+    selectedIndex.value = null
+  } else {
+    selectedIndex.value = index
+  }
+}
+
+function getCurrentProducts(index) {
+  return productsCache.value[index] || []
+}
+
+// Accordion Animation Hooks
+function onEnter(el) {
+  el.style.height = '0'
+  el.style.opacity = '0'
+}
+
+function onAfterEnter(el) {
+  el.style.height = el.scrollHeight + 'px'
+  el.style.opacity = '1'
+  setTimeout(() => {
+    el.style.height = 'auto'
+  }, 300)
+}
+
+function onLeave(el) {
+  el.style.height = el.scrollHeight + 'px'
+  el.style.opacity = '1'
+  setTimeout(() => {
+    el.style.height = '0'
+    el.style.opacity = '0'
+  }, 10)
+}
+
 async function fetchData() {
   try {
     const raw = localStorage.getItem('customPageData:Home')
@@ -298,6 +492,13 @@ async function fetchData() {
     title.value = titleData.title || ''
     content.value = titleData.content || ''
     perusahaanList.value = parse(data.anak_perusahaan)
+    
+    // Cache all products for mobile accordion
+    perusahaanList.value.forEach((_, index) => {
+      const tagName = `anak_perusahaan_product_${index + 1}`
+      productsCache.value[index] = parse(data[tagName]) || []
+    })
+    
     updateProdukList(data)
   } catch (error) {
     console.error('Gagal memuat data anak perusahaan:', error)
@@ -339,6 +540,18 @@ onMounted(() => {
 @keyframes grid-move {
   0% { transform: translate(0, 0); }
   100% { transform: translate(50px, 50px); }
+}
+
+/* Accordion Animations */
+.accordion-content {
+  overflow: hidden;
+  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-enter-active,
+.accordion-leave-active {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Shimmer Effect */
@@ -442,7 +655,7 @@ onMounted(() => {
   transform: scale(1.02);
 }
 
-/* Product List Transitions */
+/* Product List Transitions - Desktop */
 .product-list-enter-active {
   animation: productSlideIn 0.4s ease-out;
 }
@@ -470,6 +683,37 @@ onMounted(() => {
   to {
     opacity: 0;
     transform: translateX(-30px);
+  }
+}
+
+/* Product List Transitions - Mobile */
+.product-list-mobile-enter-active {
+  animation: productFadeSlideIn 0.3s ease-out;
+}
+
+.product-list-mobile-leave-active {
+  animation: productFadeSlideOut 0.2s ease-in;
+}
+
+@keyframes productFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes productFadeSlideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
   }
 }
 

@@ -1,13 +1,13 @@
 <template>
-  <div class="w-screen min-h-screen flex flex-col overflow-auto">
+  <div class="w-full min-h-screen flex flex-col overflow-x-hidden">
     <Navbar :settings="settings" />
 
-    <div class="flex-1 overflow-y-auto w-screen">
+    <div class="flex-1 w-full">
       <router-view :settings="settings" />
     </div>
 
     <Footer :settings="settings" />
-     <FloatingElements 
+    <FloatingElements 
       whatsappNumber="6281234567890" 
       emailAddress="info@psggroup.id"
     />

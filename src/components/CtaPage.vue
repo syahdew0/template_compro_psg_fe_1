@@ -28,7 +28,7 @@
         :class="{'animate-fade-in-up': isVisible}"
       >
         <span class="px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-sm font-semibold">
-          Mulai Sekarang
+          {{ badge }}
         </span>
       </div>
 
@@ -59,17 +59,22 @@
         style="animation-delay: 0.3s"
       >
         <a
-          :href="link"
+          :href="buttonData.link || '#'"
           class="group relative inline-flex items-center gap-3 bg-white text-blue-900 font-semibold px-8 py-4 rounded-full shadow-2xl hover:shadow-cyan-500/50 transition-all duration-300 hover:scale-105 active:scale-95 overflow-hidden"
         >
-          <!-- Button Background Animation -->
           <div class="absolute inset-0 bg-gradient-to-r from-blue-50 to-cyan-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           
-          <!-- Button Content -->
-          <span class="relative z-10">{{ content }}</span>
+          <span class="relative z-10">{{ buttonData.title }}</span>
           
-          <!-- Arrow Icon with Animation -->
+          <img 
+            v-if="buttonData.icon" 
+            :src="buttonData.icon" 
+            alt="icon"
+            class="relative z-10 w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
+          />
+          
           <svg 
+            v-else
             class="relative z-10 w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" 
             fill="none" 
             stroke="currentColor" 
@@ -78,50 +83,28 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
           </svg>
 
-          <!-- Shine Effect -->
           <div class="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
         </a>
-
-        <!-- Secondary Button (Optional) -->
-        <!-- <a
-          href="#contact"
-          class="group relative inline-flex items-center gap-2 bg-transparent text-white font-semibold px-8 py-4 rounded-full border-2 border-white/30 backdrop-blur-sm hover:bg-white/10 hover:border-white/50 transition-all duration-300 hover:scale-105 active:scale-95"
-        >
-          <span>Hubungi Kami</span>
-          <svg 
-            class="w-5 h-5 transition-transform duration-300 group-hover:rotate-45" 
-            fill="none" 
-            stroke="currentColor" 
-            viewBox="0 0 24 24"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-          </svg>
-        </a> -->
       </div>
 
       <!-- Trust Indicators -->
       <div 
+        v-if="attributes.length > 0"
         class="mt-12 flex flex-wrap justify-center items-center gap-6 opacity-0"
         :class="{'animate-fade-in': isVisible}"
         style="animation-delay: 0.4s"
       >
-        <div class="flex items-center gap-2 text-white/80 text-sm">
-          <svg class="w-5 h-5 text-cyan-400" fill="currentColor" viewBox="0 0 20 20">
+        <div 
+          v-for="(attr, index) in attributes" 
+          :key="index"
+          class="flex items-center gap-2 text-white/90 text-sm"
+        >
+          <svg class="w-5 h-5 text-cyan-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
           </svg>
-          <span>Gratis Konsultasi</span>
-        </div>
-        <div class="flex items-center gap-2 text-white/80 text-sm">
-          <svg class="w-5 h-5 text-cyan-400" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-          </svg>
-          <span>Respon Cepat</span>
-        </div>
-        <div class="flex items-center gap-2 text-white/80 text-sm">
-          <svg class="w-5 h-5 text-cyan-400" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-          </svg>
-          <span>Solusi Terpercaya</span>
+          <span class="font-medium whitespace-nowrap">
+            {{ attr.title }}
+          </span>
         </div>
       </div>
     </div>
@@ -139,8 +122,16 @@ const title = ref('')
 const content = ref('')
 const image = ref('')
 const link = ref('')
+const badge = ref('Mulai Sekarang')
+const attributes = ref([])
 const isVisible = ref(false)
 const scrollY = ref(0)
+
+const buttonData = ref({
+  title: 'Hubungi Kami',
+  link: '#footer',
+  icon: null
+})
 
 function getImage(src) {
   if (!src) return '/no-image.jpg'
@@ -152,7 +143,6 @@ function parse(data) {
   return typeof data === 'string' ? JSON.parse(data) : data
 }
 
-// Parallax scroll effect
 function handleScroll() {
   scrollY.value = window.scrollY
 }
@@ -163,6 +153,8 @@ onMounted(() => {
 
   try {
     const data = JSON.parse(raw)
+    
+    // Parse CTA Section
     const ctaData = parse(data.cta_section)
     if (ctaData) {
       title.value = ctaData.title || ''
@@ -170,16 +162,57 @@ onMounted(() => {
       image.value = ctaData.image || ''
       link.value = ctaData.link || '#'
     }
+
+    // Parse CTA Badge
+    const badgeData = parse(data.cta_badge)
+    if (badgeData && Array.isArray(badgeData) && badgeData.length > 0) {
+      badge.value = badgeData[0].title || 'Mulai Sekarang'
+    }
+
+    // Parse CTA Attributes - FIXED untuk double-encoded JSON
+    let attrData = data.cta_atribut
+    
+    // Parse pertama
+    if (typeof attrData === 'string') {
+      attrData = JSON.parse(attrData)
+    }
+    
+    // Parse kedua (untuk handle escaped JSON string)
+    if (Array.isArray(attrData)) {
+      attributes.value = attrData.map(item => {
+        // Jika item masih string, parse lagi
+        if (typeof item === 'string') {
+          try {
+            item = JSON.parse(item)
+          } catch (e) {
+            // Jika gagal parse, return as is
+          }
+        }
+        
+        return {
+          title: (item.title || item.Title || item.content || item.name || '').trim()
+        }
+      }).filter(attr => attr.title !== '')
+    }
+
+    // Parse Slider Primary Button
+    const buttonRaw = parse(data.slider_primary_button)
+    if (buttonRaw) {
+      buttonData.value = {
+        title: buttonRaw.title || 'Hubungi Kami',
+        link: buttonRaw.link || '#footer',
+        icon: buttonRaw.image ? getImage(buttonRaw.image) : null
+      }
+    }
+
   } catch (err) {
     console.error('Gagal parsing CTA section:', err)
   }
 
-  // Trigger animations
   setTimeout(() => {
     isVisible.value = true
   }, 100)
 
-  // Add scroll listener for parallax
   window.addEventListener('scroll', handleScroll)
 })
 
@@ -189,7 +222,6 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-/* Grid Pattern */
 .grid-pattern {
   background-image: 
     linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
@@ -199,7 +231,6 @@ onBeforeUnmount(() => {
   height: 100%;
 }
 
-/* Float Animations */
 @keyframes float {
   0%, 100% { 
     transform: translate(0, 0) scale(1); 
@@ -226,7 +257,6 @@ onBeforeUnmount(() => {
   animation: float-delayed 12s ease-in-out infinite;
 }
 
-/* Fade In Animations */
 @keyframes fadeIn {
   from { 
     opacity: 0; 
@@ -255,7 +285,6 @@ onBeforeUnmount(() => {
   animation: fadeInUp 0.8s ease-out forwards;
 }
 
-/* Responsive adjustments */
 @media (max-width: 640px) {
   .grid-pattern {
     background-size: 30px 30px;
